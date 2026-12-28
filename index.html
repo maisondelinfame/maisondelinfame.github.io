@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coming soon — Maison de l'Infâme</title>
+  <meta name="description" content="Maison de l'Infâme — Coming soon.">
+  <meta name="theme-color" content="#e7e3db">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>img{max-width:100%;height:auto}@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <script type="module" crossorigin src="/index.js"></script>
+  <link rel="modulepreload" crossorigin href="/base.js">
+  <link rel="stylesheet" crossorigin href="/base.css">
+  <meta property="og:title" content="Maison de l'Infâme — Coming soon">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maisondelinfame.com/">
+  <meta property="og:image" content="https://maisondelinfame.com/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://maisondelinfame.com/">
+</head>
+<body data-page="coming-soon" data-title="title.soon">
+  <main id="main" class="soon">
+    <header class="soon__top">
+      <img class="soon__logo" src="/hauptlogo.svg" alt="Maison de l'Infâme" width="260" height="29">
+    </header>
+
+    <!-- The shirt is only a shadow; a light that follows the pointer reveals it.
+         teaser.webp is blurred in the file itself, so the design cannot be downloaded -->
+    <div class="soon__stage" aria-hidden="true">
+      <img class="soon__shadow" src="/teaser.webp" alt="" width="1000" height="956" fetchpriority="high">
+      <img class="soon__lit" src="/teaser.webp" alt="" width="1000" height="956">
+    </div>
+
+    <section class="soon__text">
+      <h1 class="soon__date">Coming soon<span class="soon__dots" aria-hidden="true"><i></i><i></i><i></i></span></h1>
+      <div class="newsletter soon__form">
+        <label class="label" for="cs-email" data-i18n="soon.join">Be first at the drop</label>
+        <form novalidate>
+          <input id="cs-email" name="email" type="email" required autocomplete="email" placeholder="Email address" data-i18n-attr="placeholder:f.email">
+          <button type="submit" aria-label="Subscribe" data-i18n-attr="aria-label:f.subscribe"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg></button>
+        </form>
+        <p class="msg" aria-live="polite" style="margin:0"></p>
+        <a class="soon__privacy" href="/privacy.html" data-i18n="legal.privacy">Privacy</a>
+      </div>
+    </section>
+
+    <footer class="soon__foot label-s">
+      <a href="https://www.instagram.com/maisondelinfame/" target="_blank" rel="noopener">@maisondelinfame ↗</a>
+      <span id="lang"></span>
+    </footer>
+  </main>
+</body>
+</html>
