@@ -8,14 +8,14 @@
   <meta name="theme-color" content="#e7e3db">
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>img{max-width:100%;height:auto}@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-  <!-- Opening animation: skipped after a language change or when coming back from another page of ours.
+  <!-- Opening animation: skipped right after a language change or when coming back from another page of ours (a reload plays it again).
        It is held until the page is really on screen: apps such as Instagram load links in the background first -->
   <script>
     (function (d, c) {
-      var own = location.origin + '/', from = d.referrer;
-      if (from.indexOf(own) === 0 && (/[?&]lang=/.test(location.search) || /^(privacy|confirmed)/.test(from.slice(own.length)))) { c.add('no-intro'); return; }
+      var own = location.origin + '/', from = d.referrer, nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+      if (nav !== 'reload' && from.indexOf(own) === 0 && (/[?&]lang=/.test(location.search) || /^(privacy|confirmed)/.test(from.slice(own.length)))) { c.add('no-intro'); return; }
       c.add('hold');
-      var loaded = false, started = false;
+      var loaded = false, started = false, touched = false, wasHidden = false;
       function go() {
         if (started || !loaded || d.visibilityState !== 'visible') return;
         requestAnimationFrame(function () { requestAnimationFrame(function () { // frames only run when the page is being shown
@@ -27,13 +27,24 @@
       function ready() { loaded = true; go(); }
       addEventListener('load', ready);
       setTimeout(ready, 2500); // slow connection: do not wait for the picture any longer
-      d.addEventListener('visibilitychange', go);
+      // Played while nobody was looking (or the page was left again untouched): play it once more when it is shown
+      ['pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, function () { touched = true; }, { passive: true }); });
+      d.addEventListener('visibilitychange', function () {
+        if (d.visibilityState !== 'visible') { wasHidden = true; return; }
+        if (started && wasHidden && !touched) {
+          c.add('no-intro'); void d.documentElement.offsetWidth; c.remove('no-intro'); // restarts the CSS animations
+          c.add('hold'); started = false;
+          dispatchEvent(new Event('intro-replay'));
+        }
+        wasHidden = false;
+        go();
+      });
       addEventListener('pageshow', go);
     })(document, document.documentElement.classList);
   </script>
-  <script type="module" crossorigin src="/index.js"></script>
-  <link rel="modulepreload" crossorigin href="/base.js">
-  <link rel="stylesheet" crossorigin href="/base.css">
+  <script type="module" crossorigin src="/index.js?v=716658b4"></script>
+  <link rel="modulepreload" crossorigin href="/base.js?v=716658b4">
+  <link rel="stylesheet" crossorigin href="/base.css?v=716658b4">
   <meta property="og:title" content="Maison de l'Infâme — Coming soon">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maisondelinfame.com/">
